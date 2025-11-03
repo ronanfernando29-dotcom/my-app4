@@ -10,6 +10,8 @@ import { doc, deleteDoc } from "firebase/firestore";
     2. title
     4. onEdit
 */
+
+// CREATE - Code adapted from  React Firebase Crud youtube tutorial video and Firebase Docs
 const Users = (props) => {
     const deleteUser = async() => {
     await deleteDoc(doc(db, "users", props.id));

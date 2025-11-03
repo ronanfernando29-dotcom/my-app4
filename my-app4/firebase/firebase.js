@@ -13,6 +13,5 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 
-// --- IMPORTANT for React Native ---
 initializeFirestore(app, { experimentalAutoDetectLongPolling: true, useFetchStreams: false });
 export const db = getFirestore(app);

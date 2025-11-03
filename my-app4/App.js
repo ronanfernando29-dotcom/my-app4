@@ -10,6 +10,7 @@ export default function App() {
   const [editTarget, setEditTarget] = useState(null);
   const [editText, setEditText] = useState('');
 
+  // CREATE - Code adapted from  React Firebase Crud youtube tutorial video and Firebase Docs
   const addUsers = async () => {
   try {
     const ref = await addDoc(collection(db, "users"), { title: title.trim() });
@@ -20,7 +21,9 @@ export default function App() {
     console.error("Error adding document:", e);
   }
 };
-
+// Code adapted from  React Firebase Crud youtube tutorial video, OpenAI and Firebase Docs
+// AI-assisted: The updateDoc usage below was drafted with ChatGPT (OpenAI, 2025)
+// and then adapted/verified by Ronan Fernando.
   const startEdit = (item) => {
     setEditTarget(item);
     setEditText(item.title);
@@ -38,7 +41,7 @@ export default function App() {
       console.error("Error updating document:", e);
     }
   };
-
+// READ - Code adapted from  React Firebase Crud youtube tutorial video and Firebase Docs
  const getUsers = async () => {
   const snap = await getDocs(collection(db, "users"));
   const arr = [];
